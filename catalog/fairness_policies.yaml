@@ -1,0 +1,35 @@
+schema_version: "1.0"
+thresholds:
+  dir_min: 0.80
+  dir_max: 1.25
+  bootstrap_resamples: 500
+  dpd_max: 0.10
+  eod_max: 0.10
+  ppv_diff_max: 0.10
+  nmi_proxy_threshold: 0.25
+  cramers_v_threshold: 0.30
+
+protected_attributes:
+  - gender
+  - race_group
+
+proxy_candidates:
+  - cep_prefix
+  - acquisition_channel
+
+regulatory_frameworks:
+  - id: PL_2338_2023
+    name: "Marco Legal da IA (PL 2.338/2023)"
+    article_ref: "Arts. 13-22 (AIA & Direitos do Afetado)"
+  - id: EU_AI_ACT_ANNEX_III
+    name: "EU AI Act Annex III"
+    article_ref: "High-Risk Credit & Employment Systems"
+  - id: LGPD_ART_20_38
+    name: "LGPD (Lei 13.709/2018)"
+    article_ref: "Arts. 6, 12, 14, 20 & 38 (RIPD)"
+  - id: BACEN_CMN_4893
+    name: "BACEN CMN 4.893/2021 & BCB 85/2021"
+    article_ref: "POP_B_125 (Ciberseguranca & Auditoria)"
+  - id: SOC2_TYPE_II
+    name: "AICPA SOC 2 Type II"
+    article_ref: "POP_T_124 (Security, Processing Integrity, Privacy)"
