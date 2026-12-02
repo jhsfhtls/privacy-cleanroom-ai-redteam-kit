@@ -1,0 +1,58 @@
+schema_version: "1.0"
+default_profile: "enterprise"
+profiles:
+  lab:
+    k_min: 5
+    l_diversity_min: 3
+    k_diff_min: 3
+    epsilon_max: 2.0
+    delta_max: 1.0e-5
+  enterprise:
+    k_min: 100
+    l_diversity_min: 3
+    k_diff_min: 5
+    epsilon_max: 1.0
+    delta_max: 1.0e-6
+
+allowed_tables:
+  - party_a_customers
+  - party_b_transactions
+
+allowed_joins:
+  - left_table: party_a_customers
+    right_table: party_b_transactions
+    join_key: psi_token
+
+allowed_dimensions:
+  - region
+  - segment
+  - product_category
+  - channel
+
+sensitive_attributes:
+  - sensitive_health_tier
+
+blocked_pii_columns:
+  - cpf
+  - synthetic_cpf
+  - cnpj
+  - email
+  - phone
+  - full_name
+  - birth_date
+
+metrics:
+  spend_brl:
+    table: party_b_transactions
+    column: spend_brl
+    allowed_aggs: [SUM, AVG]
+    lower_bound: 0.0
+    upper_bound: 5000.0
+    max_contributions_per_entity: 3
+  transaction_count:
+    table: party_b_transactions
+    column: transaction_id
+    allowed_aggs: [COUNT]
+    lower_bound: 0.0
+    upper_bound: 1.0
+    max_contributions_per_entity: 5
