@@ -30,7 +30,7 @@ def test_catalog_contracts_load_cleanly() -> None:
     assert cleanroom.profiles["lab"].k_min == 5
     assert cleanroom.profiles["enterprise"].k_min == 100
     assert fairness.thresholds.dir_min == 0.80
-    assert len(redteam.probes) == 7
+    assert len(redteam.probes) >= 60
 
 
 def test_metric_contract_rejects_unbounded_or_inverted_bounds() -> None:
